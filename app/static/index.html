@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ollama Triage POC</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Local Qwen 7B triage</p>
+        <h1>Fast first-pass routing for messy text</h1>
+        <p class="lede">
+          Paste a ticket, note, or log entry. The model returns a structured triage decision you can
+          route into a workflow.
+        </p>
+      </section>
+
+      <section class="panel">
+        <label for="context">Context</label>
+        <input id="context" type="text" placeholder="Support ticket, incident report, email, etc." />
+
+        <label for="text">Input text</label>
+        <textarea id="text" rows="10" placeholder="Paste content here..."></textarea>
+
+        <div class="actions">
+          <button id="triageBtn">Triage</button>
+          <span id="status" class="status">Ready</span>
+        </div>
+      </section>
+
+      <section class="results-grid">
+        <article class="result-card">
+          <h2>Decision</h2>
+          <pre id="result">No result yet.</pre>
+        </article>
+        <article class="result-card">
+          <h2>Health</h2>
+          <pre id="health">Loading...</pre>
+        </article>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
